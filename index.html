@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مسترست | قدرت گرفته برای خدمات حرفه‌ای</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, 'Vazir', 'IRANSans', 'Tahoma', sans-serif;
+        }
+
+        /* BACKGROUND: deep navy / سرکه ای قدرتمند (سرمه‌ای عمیق) */
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a1f2e, #051016);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* اضافه کردن بافت قدرت: خطوط ظریف لوکس و سایه‌های درخشان */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(45deg, rgba(255,215,0,0.02) 0px, rgba(255,215,0,0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* کانتینر اصلی با حسی از شیشه مات و شکوه */
+        .master-container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(5, 20, 35, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(210, 180, 90, 0.3);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,200,0.1);
+            padding: 2rem 2rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        /* هدر - قدرت، طلایی و درخشان */
+        .brand-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(218, 175, 60, 0.5);
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(145deg, #f5b042, #c97e1a);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: #0a1420;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,210,90,0.5);
+            text-shadow: 0 1px 0 #ffdd99;
+        }
+
+        .site-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFB347, #FF8C1A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .status-note {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FFE1A0;
+            border: 1px solid rgba(255,200,70,0.7);
+            box-shadow: inset 0 0 6px rgba(255,215,0,0.3);
+        }
+
+        .contact-line {
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: #00000055;
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #ffd966;
+            border-right: 3px solid #ffb347;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* GRID قوی و سلطه‌گر */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        /* کارت‌های قدرتمند با حاشیه طلایی و هدرهای تهاجمی */
+        .metro-card {
+            background: rgba(8, 22, 36, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(218, 165, 32, 0.5);
+            box-shadow: 0 15px 25px -12px black;
+        }
+
+        .metro-card:hover {
+            transform: translateY(-8px);
+            border-color: #FFD966;
+            box-shadow: 0 28px 35px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,200,80,0.3);
+        }
+
+        .card-header {
+            background: linear-gradient(95deg, #0f2a3b, #051a28);
+            padding: 1rem 1.2rem;
+            border-bottom: 2px solid #d4af37;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #FFE4A3;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.3px;
+            text-shadow: 0 1px 1px black;
+        }
+
+        .card-header i, .card-header span:first-child {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 2px gold);
+        }
+
+        .card-content {
+            padding: 1.2rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* لیست‌های مطالب با قدرت */
+        .news-list {
+            max-height: 160px;
+            overflow-y: auto;
+            padding-left: 0.2rem;
+            scrollbar-width: thin;
+            scrollbar-color: #d4af37 #1a2f3f;
+        }
+
+        .news-list ul {
+            list-style: none;
+        }
+
+        .news-list li {
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid rgba(210, 180, 90, 0.25);
+            padding-bottom: 0.6rem;
+            transition: 0.2s;
+        }
+
+        .news-list li a {
+            text-decoration: none;
+            color: #FFE3AA;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .news-list li a:hover {
+            color: #FFC857;
+            transform: translateX(-5px);
+            text-shadow: 0 0 3px #ffb347;
+        }
+
+        .badge-arrow {
+            background: #c48b1b30;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ffda88;
+            border: 1px solid #ffb34760;
+        }
+
+        /* دوستان استایل جدید و قدرتمند */
+        .friends-list a {
+            display: block;
+            background: rgba(0, 0, 0, 0.6);
+            margin-bottom: 10px;
+            padding: 8px 15px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #FFE0A3;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            border: 1px solid #b8860b;
+            backdrop-filter: blur(2px);
+        }
+
+        .friends-list a:hover {
+            background: #d4af3740;
+            border-color: #FFD966;
+            color: #FFF2CC;
+            transform: translateX(5px);
+        }
+
+        /* سرویس اختصاصی (تنها دکمه سرویس) */
+        .service-solo {
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .service-solo a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            color: #FFD966;
+            transition: 0.3s;
+        }
+
+        .service-solo img {
+            width: 88px;
+            border-radius: 28px;
+            border: 2px solid #e4b234;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: 0.2s;
+        }
+
+        .service-solo a:hover img {
+            transform: scale(1.03);
+            border-color: #ffd27a;
+            box-shadow: 0 0 15px rgba(255,200,100,0.6);
+        }
+
+        .service-solo span {
+            background: #00000066;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* responsive grid */
+        @media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.2rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .master-container {
+                padding: 1rem;
+            }
+            .site-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* فوتر قدرتمند با حسی از طلا و قدرت */
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #ebc477;
+            border-top: 1px solid rgba(218, 165, 32, 0.5);
+            padding-top: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .gold-text {
+            color: #ffcd7e;
+            text-shadow: 0 0 5px #b97f10;
+        }
+
+        .modern-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .modern-scroll::-webkit-scrollbar-track {
+            background: #0e2a33;
+            border-radius: 10px;
+        }
+        .modern-scroll::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+        
+        /* تیتراژهای فرعی برای دومین ردیف */
+        .sub-card-highlight {
+            background: linear-gradient(145deg, #0b1f2c, #05161f);
+        }
+    </style>
+	
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+	const domain = window.location.hostname.replace(/^www\./, '');
+	const content = {
+	    'masterset.ir': '<div>masterset.ir</div>',
+	    'mehrazwebdesign.ir': '<div>mehrazwebdesign.ir</div>',
+	    'khorakdam365.ir': '<div>khorakdam365.ir</div>',
+		 'nezaratkhorakdam.ir': '<div>nezaratkhorakdam.ir</div>'
+	};	
+	document.getElementById('site-content').innerHTML = content[domain] ;
+	switch(domain) {
+	    case 'masterset.ir':
+	        document.title = document.title + 'masterset';
+	        break;
+	    case 'mehrazwebdesign.ir':
+	        document.title = document.title + 'mehrazweb';
+	        break;
+	    case 'khorakdam365.ir':
+	        document.title = document.title + 'khorakdam365 ';
+	        break;
+  	case 'nezaratkhorakdam.ir':
+	        document.title = document.title + 'nezaratkhorakdam ';
+	        break;
+	    default:
+	        document.title =  'مسترست | قدرت گرفته برای خدمات حرفه‌ای'; 
+	}
+	const redirects = {
+	    'masterset.ir': 'masterset.masterset.ir',
+	    'mehrazwebdesign.ir': 'mahrazweb.masterset.ir',
+	    'khorakdam365.ir': 'khorakdam365.masterset.ir',
+	    'nezaratkhorakdam.ir': 'nezaratkhorakdam.masterset.ir',	
+	};
+	console.log(content[domain]);
+	console.log(redirects[domain]);
+	if (redirects[domain]) {
+		console.log(redirects[domain]);
+	   	// window.location.replace(redirects[domain]);	
+	}
+});	
+</script>
+</head>
+<body>
+
+<div class="master-container">
+    <!-- header قدرتمند با نشان مسترست -->
+    <div class="brand-header">
+        <div class="logo-area">
+            <div class="logo-icon">M<span style="font-size:1.3rem;">⚡</span></div>
+            <div class="site-title">Master<span style="font-weight:900;">SET</span></div>
+            <div class="status-note">🔥 قدرت گرفته | بازطراحی پیشرفته 🔥</div>
+        </div>
+        <div class="contact-line">📞 پشتیبانی ۰۹۱۲۳۵۱۸۱۲۷</div>
+		 <div class="contact-line" id="site-content">مسترست*</div>
+    </div>
+
+    <!-- ردیف اول: چهار کارت اصلی شامل آخرین مطالب، تصادفی، دوستان و سرویس تنها -->
+    <div class="dashboard-grid">
+        <!-- آخرین مطالب با نشان اقتدار -->
+        <div class="metro-card">
+            <div class="card-header">
+                <span>⚡</span> آخرین اخبار قدرت
+            </div>
+            <div class="card-content">
+                <div class="news-list modern-scroll">
+                    <ul>
+                        <li><a href="http://masterset.ir/wp">🔹 سرویس ویژه حسابداران حرفه‌ای <span class="badge-arrow">جدید ›</span></a></li>
+                        <li><a href="http://masterset.ir/wp">🔹 آپدیت سیستم‌های مالی قدرتمند <span class="badge-arrow">مشاهده ›</span></a></li>
+                        <li><a href="http://masterset.ir/wp">🔹 دوره آموزشی ترید پیشرفته <span class="badge-arrow">ثبت نام ›</span></a></li>
+                        <li><a href="http://masterset.ir/wp">🔹 معرفی ابر سرویس حسابداری <span class="badge-arrow">دمو ›</span></a></li>
+                        <li><a href="http://masterset.ir/wp">🔹 تحلیل اقتصادی هفته <span class="badge-arrow">بیشتر ›</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- مطالب تصادفی با قدرت نفوذ -->
+        <div class="metro-card">
+            <div class="card-header">
+                <span>🎯</span> استراتژی‌های تصادفی
+            </div>
+            <div class="card-content">
+                <div class="news-list modern-scroll">
+                    <ul>
+                        <li><a href="#">📊 اصول سرمایه‌گذاری در بازارهای نوین</a></li>
+                        <li><a href="#">💹 اندیکاتورهای قدرتمند تریدرها</a></li>
+                        <li><a href="#">📈 مدیریت ریسک به سبک حرفه‌ای‌ها</a></li>
+                        <li><a href="#">🏦 گزارش تخصصی حسابداری شرکتی</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- دوستان و همکاران (لینک‌های طلایی) -->
+        <div class="metro-card">
+            <div class="card-header">
+                <span>🤝</span> متحدان قدرتمند
+            </div>
+            <div class="card-content">
+                <div class="friends-list">
+                    <a href="http://fullcd.ir" target="_blank">🟠 فروشگاه فول سی دی | نرم‌افزارهای حرفه‌ای</a>
+                    <a href="http://mastersetir.rzb.com" target="_blank">📰 وب لاگ رسمی مسترست</a>
+                    <a href="#" target="_blank">📢 کانال حسابداری مسترست (تراکرام)</a>
+                    <a href="http://mastersetir.rzb.ir" target="_blank">🌐 آرشیو تخصصی مقالات</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- فقط سرویس (دکمه سرویس بماند و توییتر/گیت حذف کامل) -->
+        <div class="metro-card">
+            <div class="card-header">
+                <span>⚙️</span> سامانه قدرت مسترست
+            </div>
+            <div class="card-content service-solo">
+                <a href="/MyServices.aspx" title="درگاه خدمات اختصاصی">
+                    <img src="wmt98-img/metro7.jpg" alt="سرویس ابری" onerror="wmt98-img/metro8.jpg">
+                    <span>🚀 ورود به سامانه سرویس‌ها 🚀</span>
+                </a>
+                <div style="font-size:0.7rem; margin-top: 12px; background:#00000066; padding:4px; border-radius:30px; color:#FFD966;">
+                    پنل تخصصی • مدیریت حساب‌ها • پشتیبانی VIP
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ردیف دوم: حذف کامل ایمیل، انجمن، تماس، توییتر و گیت. فقط صفحه اصلی، فروشگاه و عضویت (مجاز) و کانال حسابداری مسترست با قدرت -->
+    <div style="margin-top: 2rem;">
+        <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <!-- صفحه اصلی -->
+            <div class="metro-card">
+                <div class="card-header">🏰 پایگاه قدرت مسترست</div>
+                <div class="card-content" style="text-align: center;">
+                    <a href="http://masterset.ir/wp/" style="display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-decoration: none;">
+                        <img src="wmt98-img/metro1.jpg" alt="خانه" style="width: 80px; border-radius: 25px; border: 1px solid #ffcd7e;" onerror="wmt98-img/metro8.jpg">
+                        <span style="color:#FFDD99; font-weight:800;">ورود به تالار اصلی</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- فروشگاه سایت (مجاز و قدرتمند) -->
+            <div class="metro-card">
+                <div class="card-header">🛡️ فروشگاه تخصصی</div>
+                <div class="card-content" style="text-align: center;">
+                    <a href="http://masterset.ir/opencart/" style="display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-decoration: none;">
+                        <img src="wmt98-img/metro3.jpg" alt="فروشگاه" style="width: 80px; border-radius: 25px;" onerror="wmt98-img/metro8.jpg">
+                        <span style="color:#FFDD99;">مشاهده محصولات نرم‌افزاری</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- عضویت در سایت (ثبت نام قدرتمند) -->
+            <div class="metro-card">
+                <div class="card-header">📜 عضویت ویژه</div>
+                <div class="card-content" style="text-align: center;">
+                    <a href="http://masterset.ir/wp/wp-login.php?action=register" style="display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-decoration: none;">
+                        <img src="wmt98-img/metro9.jpg" alt="عضویت" style="width: 80px; border-radius: 25px;" onerror="wmt98-img/metro8.jpg">
+                        <span style="color:#FFDD99;">ثبت‌نام + دسترسی به امکانات ویژه</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ردیف سوم: کانال حسابداری مسترست (تراکرام/تلگرام) با بکگراند سرمه‌ای و حس قدرت -->
+    <div class="dashboard-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 1.8rem;">
+        <!-- وب لاگ رسمی بدون حذف (قدرتمند)-->
+        <div class="metro-card">
+            <div class="card-header">📡 رسانه اختصاصی</div>
+            <div class="card-content" style="text-align: center;">
+                <a href="http://mastersetir.rzb.ir" style="display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight:800; color:#FFE0A3;">
+                    <span style="font-size: 1.6rem;">⚡</span> وبلاگ رسمی مسترست
+                </a>
+            </div>
+        </div>
+
+        <!-- کانال حسابداری مسترست در تراکرام (مشابه درخواست) با استایل طلایی -->
+        <div class="metro-card" style="background: linear-gradient(135deg, #09202e, #03131f); border-color: #e4b234;">
+            <div class="card-header" style="background: #0a1e2b;">🎯 مسترست | کانال حسابداری</div>
+            <div class="card-content">
+                <p style="font-size: 0.9rem; color: #FFE7B0; font-weight: 500;">📢 کانال تخصصی حسابداری، مشاوره مالی و تحلیل بازار. الهام گرفته از <strong class="gold-text">"تراکرام"</strong> با طراحی مدرن و نفوذ حرفه‌ای.</p>
+                <div style="margin-top: 14px; background: #d4af3722; border-radius: 50px; padding: 8px; text-align: center; border: 1px solid #ffcd7e;">
+                    <span style="font-weight: 800; color: #ffda88;">@masterset_accounting</span>
+                    <span style="display: block; font-size: 0.7rem; margin-top: 6px;">🔥 قدرت تحلیل | آموزش صفر تا صد | تیم طلایی مسترست 🔥</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر با قدرت و شماره تماس و نشان مسترست -->
+    <div class="footer-note">
+        <span>✨ <strong style="color:#FFD966;">MASTERSET</strong> — سلطان سرویس‌های حسابداری و مالی ✨</span><br>
+        <span style="display: inline-block; margin-top: 8px; background:#00000055; padding: 4px 14px; border-radius: 40px;">📞 ۰۹۱۲۳۵۱۸۱۲۷ • پشتیبانی ۲۴ ساعته</span>
+        <div style="margin-top: 12px; font-size:0.7rem;">🔰 طراحی شده با رنگ‌های سلطنتی: سرمه‌ای عمیق + طلای قدرتمند | بدون دکمه‌های توییتر، گیت، انجمن و ایمیل (فقط سرویس و امکانات اصلی)</div>
+    </div>
+</div>
+
+<!-- اسکریپت اختیاری برای تضمین حذف المان‌های اضافی (اختیاری) -->
+<script>
+    // حذف هرگونه ردی که احتمالا توییتر یا گیت هنوز باشد - امنیت بیشتر
+    document.querySelectorAll('a').forEach(link => {
+        let href = link.getAttribute('href') || '';
+        if (href.includes('twitter') || href.includes('gate.html') || href.includes('facebook') || (href.includes('contact') && !href.includes('MyServices')) || href.includes('forum')) {
+            link.style.display = 'none';
+        }
+    });
+    // همچنین حذف هر المان مترو که مربوط به توئیتر/گیت باشد (محافظ کاری)
+    const allImages = document.querySelectorAll('img');
+    for(let img of allImages) {
+        if(img.src && (img.src.includes('metro5') || img.src.includes('metro6') || img.src.includes('metro4') || img.src.includes('facebook') || img.src.includes('tewtter') || img.src.includes('metro10'))) {
+            if(img.parentElement) img.parentElement.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
